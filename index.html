@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nano Banana</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;background:linear-gradient(135deg,#1a1a0a,#0f0f05);display:flex;justify-content:center;align-items:center;flex-direction:column;font-family:-apple-system,sans-serif;overflow:hidden}
+.banana-container{text-align:center}
+.banana{font-size:200px;animation:float 2s ease-in-out infinite, spin 8s linear infinite;filter:drop-shadow(0 0 40px rgba(255,220,0,0.4))}
+.title{color:#ffe135;font-size:24px;font-weight:300;margin-top:30px;letter-spacing:8px;text-transform:uppercase}
+.subtitle{color:rgba(255,225,53,0.5);font-size:12px;margin-top:8px}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-20px) rotate(5deg)}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.particle{position:absolute;font-size:30px;animation:fall 10s linear infinite;opacity:0.6}
+@keyframes fall{0%{transform:translateY(-100vh) rotate(0deg)}100%{transform:translateY(100vh) rotate(720deg)}}
+</style>
+</head>
+<body>
+<div class="particles" id="particles"></div>
+<div class="banana-container">
+<div class="banana">🍌</div>
+<div class="title">Nano Banana</div>
+<div class="subtitle">Maximum Potassium. Minimum Size.</div>
+</div>
+<script>
+// Create falling banana particles
+const container = document.getElementById('particles');
+for(let i = 0; i < 15; i++) {
+const p = document.createElement('div');
+p.className = 'particle';
+p.textContent = '🍌';
+p.style.left = Math.random() * 100 + '%';
+p.style.animationDelay = Math.random() * 10 + 's';
+p.style.animationDuration = (8 + Math.random() * 6) + 's';
+container.appendChild(p);
+}
+</script>
+</body>
+</html>
